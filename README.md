@@ -114,6 +114,73 @@ npm run db:test
 - **CASCADE Deletes**: Board deletion removes all child lists and cards
 - **SET NULL Assignments**: Card assignments are preserved when users are deleted
 - **Composite Indexes**: Optimized for sorted queries on position fields
+- **JWT Authentication**: Secure authentication with access and refresh tokens
+
+## Authentication API
+
+### Endpoints
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| POST | `/api/auth/register` | Register a new user | No |
+| POST | `/api/auth/login` | Login with email/password | No |
+| POST | `/api/auth/refresh` | Get new access token | No |
+| POST | `/api/auth/logout` | Logout (invalidate tokens) | Yes |
+
+### Register
+
+```bash
+curl -X POST http://localhost:3000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email": "user@example.com", "password": "password123", "name": "John Doe"}'
+```
+
+Response:
+```json
+{
+  "success": true,
+  "data": {
+    "user": { "id": "uuid", "email": "user@example.com", "name": "John Doe" },
+    "accessToken": "eyJ...",
+    "refreshToken": "eyJ..."
+  }
+}
+```
+
+### Login
+
+```bash
+curl -X POST http://localhost:3000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "user@example.com", "password": "password123"}'
+```
+
+### Refresh Token
+
+```bash
+curl -X POST http://localhost:3000/api/auth/refresh \
+  -H "Content-Type: application/json" \
+  -d '{"refreshToken": "eyJ..."}'
+```
+
+### Protected Routes
+
+Include the access token in the Authorization header:
+
+```bash
+curl http://localhost:3000/api/protected-route \
+  -H "Authorization: Bearer eyJ..."
+```
+
+### Environment Variables
+
+Add these to your `.env` file:
+
+```
+JWT_SECRET=your-secret-key
+JWT_EXPIRES_IN=15m
+JWT_REFRESH_EXPIRES_IN=7d
+```
 
 ## Project Structure
 
