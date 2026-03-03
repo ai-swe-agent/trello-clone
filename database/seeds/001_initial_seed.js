@@ -1,27 +1,49 @@
 export async function seed(knex) {
   await knex('cards').del();
   await knex('lists').del();
+  await knex('board_members').del();
   await knex('boards').del();
   await knex('users').del();
 
   const [userId] = await knex('users').insert({
     email: 'test@example.com',
     password: 'hashed_password_placeholder',
-    name: 'Test User'
+    name: 'Test User',
+    avatar_url: 'https://example.com/avatars/test-user.png'
+  }).returning('id');
+
+  const [collaboratorId] = await knex('users').insert({
+    email: 'collaborator@example.com',
+    password: 'hashed_password_placeholder',
+    name: 'Collaborator User',
+    avatar_url: null
   }).returning('id');
 
   const [board1Id] = await knex('boards').insert({
     user_id: userId.id,
     name: 'Project Alpha',
     description: 'Main project board',
-    position: 100.0
+    position: 100.0,
+    visibility: 'workspace',
+    is_archived: false,
+    background_color: '#0079bf'
   }).returning('id');
 
   await knex('boards').insert({
     user_id: userId.id,
     name: 'Personal Tasks',
     description: 'Personal task tracking',
-    position: 200.0
+    position: 200.0,
+    visibility: 'private',
+    is_archived: false,
+    background_color: '#519839'
+  });
+
+  await knex('board_members').insert({
+    board_id: board1Id.id,
+    user_id: collaboratorId.id,
+    role: 'member',
+    joined_at: knex.fn.now()
   });
 
   const [todoListId] = await knex('lists').insert({

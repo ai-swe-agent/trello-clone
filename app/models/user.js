@@ -33,6 +33,10 @@ User.init({
       notEmpty: true,
       len: [1, 100]
     }
+  },
+  avatar_url: {
+    type: DataTypes.STRING(500),
+    allowNull: true
   }
 }, {
   sequelize,

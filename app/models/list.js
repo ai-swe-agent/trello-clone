@@ -33,6 +33,11 @@ List.init({
     validate: {
       min: 0
     }
+  },
+  is_archived: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
   }
 }, {
   sequelize,

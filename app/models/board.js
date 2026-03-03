@@ -37,6 +37,25 @@ Board.init({
     validate: {
       min: 0
     }
+  },
+  visibility: {
+    type: DataTypes.ENUM('private', 'workspace', 'public'),
+    allowNull: false,
+    defaultValue: 'private'
+  },
+  is_archived: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  background_color: {
+    type: DataTypes.STRING(50),
+    allowNull: true,
+    defaultValue: '#0079bf'
+  },
+  background_image_url: {
+    type: DataTypes.STRING(500),
+    allowNull: true
   }
 }, {
   sequelize,

@@ -50,6 +50,15 @@ Card.init({
   due_date: {
     type: DataTypes.DATE,
     allowNull: true
+  },
+  is_archived: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false
+  },
+  cover_image_url: {
+    type: DataTypes.STRING(500),
+    allowNull: true
   }
 }, {
   sequelize,
